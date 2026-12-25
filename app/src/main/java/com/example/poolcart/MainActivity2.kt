@@ -15,32 +15,62 @@ class MainActivity2 : AppCompatActivity() {
 
     private lateinit var etEmail: EditText
     private lateinit var etPassword: EditText
+    private lateinit var db: DBHelper
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main2)
 
+        val prefs = getSharedPreferences("PoolCartSession", MODE_PRIVATE)
+        if (prefs.getBoolean("IS_LOGGED_IN", false)) {
+            val intent = Intent(this, MainActivity3::class.java)
+            intent.putExtra("USER_ID", prefs.getString("USER_ID", ""))
+            intent.putExtra("USER_NAME", prefs.getString("USER_NAME", "Student"))
+            startActivity(intent)
+            finish()
+            return
+        }
+
+        setContentView(R.layout.activity_main2)
+        supportActionBar?.hide()
+
+        db = DBHelper(this)
         etEmail = findViewById(R.id.etEmail)
         etPassword = findViewById(R.id.etPassword)
         val btnLogin = findViewById<Button>(R.id.btnLogin)
         val tvSignUp = findViewById<TextView>(R.id.tvSignUp)
 
         btnLogin.setOnClickListener {
-            val email = etEmail.text.toString().trim()
+            val regNo = etEmail.text.toString().trim()
             val password = etPassword.text.toString().trim()
 
-            if (email.isEmpty()) {
+            if (regNo.isEmpty()) {
                 etEmail.error = "Enter College Email or Reg No"
                 etEmail.requestFocus()
             } else if (password.isEmpty()) {
                 etPassword.error = "Enter Password"
                 etPassword.requestFocus()
             } else {
-                Toast.makeText(this, "Welcome to PoolCart!", Toast.LENGTH_SHORT).show()
-                val intent = Intent(this, MainActivity3::class.java)
-                intent.putExtra("USER_ID", email)
-                startActivity(intent)
-                finish()
+                val userName = db.loginUser(regNo, password)
+                if (userName != null) {
+                    prefs.edit()
+                        .putBoolean("IS_LOGGED_IN", true)
+                        .putString("USER_ID", regNo)
+                        .putString("USER_NAME", userName)
+                        .apply()
+
+                    Toast.makeText(this, "Welcome, $userName!", Toast.LENGTH_SHORT).show()
+                    val intent = Intent(this, MainActivity3::class.java)
+                    intent.putExtra("USER_ID", regNo)
+                    intent.putExtra("USER_NAME", userName)
+                    startActivity(intent)
+                    finish()
+                } else {
+                    Toast.makeText(
+                        this,
+                        "Invalid Reg No or Password! New student? Register first.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
             }
         }
 
@@ -77,9 +107,14 @@ class MainActivity2 : AppCompatActivity() {
                 if (name.isEmpty() || regNo.isEmpty() || pass.isEmpty()) {
                     Toast.makeText(this, "Please fill all details", Toast.LENGTH_SHORT).show()
                 } else {
-                    etEmail.setText(regNo)
-                    etPassword.setText(pass)
-                    Toast.makeText(this, "Registered! Tap Login to continue", Toast.LENGTH_SHORT).show()
+                    val created = db.registerUser(name, regNo, pass)
+                    if (created) {
+                        etEmail.setText(regNo)
+                        etPassword.setText(pass)
+                        Toast.makeText(this, "Registered! Tap Login to continue", Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(this, "Account already exists! Please Login.", Toast.LENGTH_SHORT).show()
+                    }
                 }
             }
             .setNegativeButton("Cancel", null)

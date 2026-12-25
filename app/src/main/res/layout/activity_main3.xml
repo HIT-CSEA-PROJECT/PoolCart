@@ -22,9 +22,9 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Active Group Pools"
+                android:text="PoolCart"
                 android:textColor="#FFFFFF"
-                android:textSize="20sp"
+                android:textSize="22sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -40,8 +40,10 @@
             android:id="@+id/btnCreatePool"
             android:layout_width="wrap_content"
             android:layout_height="38dp"
-            android:layout_marginEnd="8dp"
+            android:layout_marginEnd="6dp"
             android:backgroundTint="#FFFFFF"
+            android:minWidth="0dp"
+            android:paddingHorizontal="12dp"
             android:text="+ New"
             android:textColor="#1D4ED8"
             android:textSize="12sp"
@@ -52,9 +54,80 @@
             android:layout_width="wrap_content"
             android:layout_height="38dp"
             android:backgroundTint="#1E3A8A"
+            android:minWidth="0dp"
+            android:paddingHorizontal="12dp"
             android:text="Logout"
             android:textColor="#FFFFFF"
             android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:elevation="2dp"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <EditText
+            android:id="@+id/etSearch"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginBottom="10dp"
+            android:background="@android:drawable/edit_text"
+            android:hint="Search item or category..."
+            android:inputType="text"
+            android:paddingHorizontal="12dp"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnFilterAll"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:minWidth="0dp"
+                android:padding="0dp"
+                android:text="All"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnFilterActive"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:minWidth="0dp"
+                android:padding="0dp"
+                android:text="Active"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnFilterLocked"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:minWidth="0dp"
+                android:padding="0dp"
+                android:text="Locked"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnFilterMy"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:minWidth="0dp"
+                android:padding="0dp"
+                android:text="My Pools"
+                android:textSize="11sp" />
+        </LinearLayout>
     </LinearLayout>
 
     <ScrollView
