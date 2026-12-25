@@ -22,7 +22,7 @@ class MainActivity2 : AppCompatActivity() {
 
         val prefs = getSharedPreferences("PoolCartSession", MODE_PRIVATE)
         if (prefs.getBoolean("IS_LOGGED_IN", false)) {
-            val intent = Intent(this, MainActivity3::class.java)
+            val intent = Intent(this, HostelPoolActivity::class.java)
             intent.putExtra("USER_ID", prefs.getString("USER_ID", ""))
             intent.putExtra("USER_NAME", prefs.getString("USER_NAME", "Student"))
             startActivity(intent)
@@ -59,7 +59,7 @@ class MainActivity2 : AppCompatActivity() {
                         .apply()
 
                     Toast.makeText(this, "Welcome, $userName!", Toast.LENGTH_SHORT).show()
-                    val intent = Intent(this, MainActivity3::class.java)
+                    val intent = Intent(this, HostelPoolActivity::class.java)
                     intent.putExtra("USER_ID", regNo)
                     intent.putExtra("USER_NAME", userName)
                     startActivity(intent)
