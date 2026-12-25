@@ -60,8 +60,7 @@ app/src/main/java/com/example/poolcart/
 
 1. Clone this repository:
    ```bash
-   git clone [https://github.com/HIT-CSEA-PROJECT/PoolCart.git](https://github.com/HIT-CSEA-PROJECT/PoolCart.git)
-   ```
+git clone https://github.com/HIT-CSEA-PROJECT/PoolCart.git
 2. Open the folder in **Android Studio** and let Gradle sync finish.
 3. Run on an Android Emulator or physical device, then log in to reach **PoolCart Hostel**.
 4. Grant **Location** (and **Notification** on Android 13+) permissions when prompted.
